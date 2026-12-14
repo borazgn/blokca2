@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blokça | Kripto'yu blok blok öğren</title>
+<meta name="description" content="Blokça: Türkçe kripto okuryazarlığı platformu. Sözlük, mini test ve soru-cevap.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%237C5CFF'/><rect x='14' y='14' width='52' height='18' rx='6' fill='white'/><rect x='34' y='36' width='52' height='18' rx='6' fill='white' opacity='.8'/><rect x='14' y='58' width='52' height='18' rx='6' fill='white' opacity='.65'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FF;--card:#fff;--text:#0B1020;--muted:#5B6280;--line:#E2E6F5;--violet:#7C5CFF;--mint:#2DE1C2;--grad:linear-gradient(135deg,#7C5CFF,#2DE1C2)}
+:root[data-theme=dark]{--bg:#0B1020;--card:#141A33;--text:#F5F7FF;--muted:#9AA3C7;--line:#242C4D}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.brand b{color:var(--violet)}
+.links{display:flex;gap:20px;align-items:center;font-size:15px;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--text)}
+button{font:inherit;cursor:pointer}
+.theme{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;width:38px;height:38px}
+.hero{padding:90px 0 70px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;inset:-40px 0 auto;height:380px;background:radial-gradient(ellipse at 50% 0,rgba(124,92,255,.28),transparent 70%);z-index:-1}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:99px;font-size:13px;color:var(--muted);font-weight:500}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-2px;font-weight:800;margin:20px 0}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:560px;margin:0 auto 30px;color:var(--muted);font-size:18px}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;border:0;background:var(--grad);color:#0B1020;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line);margin-left:8px}
+.stats{display:flex;justify-content:center;gap:38px;margin-top:46px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--muted)}
+.stats strong{display:block;font-size:28px;color:var(--text);font-weight:800}
+section{padding:60px 0}
+h2{font-size:34px;letter-spacing:-1px;font-weight:800;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--violet);border-color:transparent}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+.chip{padding:7px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:14px;font-weight:500}
+.chip.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.term h3{font-size:18px}
+.tag{display:inline-block;font-size:12px;color:var(--violet);font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.term p{color:var(--muted);font-size:15px;margin-top:6px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt.ok{background:rgba(45,225,194,.2);border-color:var(--mint)}
+.opt.bad{background:rgba(255,92,120,.18);border-color:#ff5c78}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--grad);transition:width .3s}
+ol{padding-left:20px}
+ol li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+ol li:last-child{border:0}
+.qa{margin-top:14px}
+.qa .a{color:var(--muted);margin-top:6px;padding-left:12px;border-left:3px solid var(--mint)}
+.msg{margin-top:10px;font-size:14px;color:var(--muted)}
+footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:30}
+.blobs{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.blobs i{position:absolute;border-radius:28%;background:var(--grad);opacity:.16;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-34px) rotate(24deg)}}
+.grad{background-size:200% 200%;animation:shift 5s ease infinite;display:inline-block;min-height:1.1em}
+@keyframes shift{50%{background-position:100% 50%}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s}
+.term{animation:pop .5s both}
+.term:hover,.feat:hover{transform:translateY(-6px);border-color:var(--violet);box-shadow:0 16px 36px -16px rgba(124,92,255,.6)}
+.ticker{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.coin{display:flex;gap:10px;align-items:baseline;padding:9px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;animation:pop .5s both}
+.up{color:#18c29c;font-weight:600}.dn{color:#ff5c78;font-weight:600}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feat .ic{font-size:32px;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:15px}
+.chain{display:flex;overflow-x:auto;padding:22px 4px 14px}
+.blk{min-width:210px;padding:14px;border-radius:14px;background:var(--bg);border:2px solid var(--mint);font-size:12px;position:relative;margin-right:34px;animation:pop .5s;transition:border-color .3s,background .3s}
+.blk:not(:last-child):after{content:"";position:absolute;right:-36px;top:50%;width:34px;height:3px;background:var(--mint);transition:background .3s}
+.blk.bad{border-color:#ff5c78;background:rgba(255,92,120,.1)}.blk.bad:after{background:#ff5c78}
+.blk code{display:block;word-break:break-all;color:var(--muted);margin:2px 0 8px}
+.blk input{padding:6px 8px;font-size:13px;margin:6px 0 8px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:40;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.ai{margin-top:16px;padding:16px;border-radius:14px;border:1px solid var(--violet);background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(45,225,194,.1));animation:pop .4s}
+.ai p{margin-top:6px;white-space:pre-wrap;font-size:15px}
+.dots{display:flex;gap:6px;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--violet);animation:bounce 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-7px)}}
+.learn{margin-top:12px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font-weight:600;font-size:13px}
+.learn.on{background:rgba(45,225,194,.2);border-color:var(--mint);color:var(--text)}
+.mine{margin-bottom:18px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 14px}
+.meter i{display:block;height:100%;background:var(--grad);transition:width .5s}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.bdg{padding:6px 12px;border-radius:99px;border:1px dashed var(--line);font-size:13px;color:var(--muted);filter:grayscale(1);opacity:.6}
+.bdg.on{border:1px solid var(--violet);color:var(--text);filter:none;opacity:1;animation:pop .5s}
+.mini{padding:8px 16px;font-size:14px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.72);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:60;padding:20px}
+.modal[hidden]{display:none}
+.box{position:relative;max-width:400px;width:100%;display:grid;gap:10px;animation:pop .3s}
+.box h2{font-size:26px;margin:0}.box .sub{margin:0}
+.x{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.tact{display:flex;gap:8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:14px}
+.pst span{font-size:22px}.pst strong{display:block;font-size:30px;letter-spacing:-1px;line-height:1.2}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.hbars{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:12px}
+.hbars i{flex:1;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:4px}
+@media(max-width:760px){.g3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(max-width:760px){.links a{display:none}.two{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav><div class="wrap">
+  <a class="brand" href="#">
+    <svg width="34" height="34" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#2DE1C2"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#g)"/><rect x="14" y="14" width="52" height="18" rx="6" fill="#fff"/><rect x="34" y="36" width="52" height="18" rx="6" fill="#fff" opacity=".8"/><rect x="14" y="58" width="52" height="18" rx="6" fill="#fff" opacity=".65"/></svg>
+    <span>Blok<b>ça</b></span>
+  </a>
+  <div class="links"><a href="#lab">Zincir</a><a href="#sozluk">Sözlük</a><a href="#test">Test</a><a href="#soru">Soru sor</a>
+    <button class="btn mini" id="authBtn">Giriş yap</button><button class="theme" id="theme" aria-label="Tema değiştir">◐</button></div>
+</div></nav>
+
+<header class="hero"><div class="blobs" id="blobs"></div><div class="wrap">
+  <span class="pill">Türkçe kripto okuryazarlığı</span>
+  <h1>Kripto'yu <span class="grad" id="word">blok blok</span> öğren.</h1>
+  <p>Sade bir dille hazırlanmış sözlük, mini testler ve topluluk soruları. Yatırım tavsiyesi yok, sadece öğrenme var.</p>
+  <a class="btn" href="#sozluk">Öğrenmeye başla</a><a class="btn ghost" href="#test">Testi çöz</a>
+  <div class="stats"><div><strong id="stTerms">-</strong>terim</div><div><strong id="stQs">-</strong>test sorusu</div><div><strong id="stPlays">-</strong>çözülen test</div></div><div class="ticker" id="ticker"></div><p class="msg" id="tkNote" style="text-align:center"></p>
+</div></header>
+
+<section id="panel" hidden><div class="wrap"><h2>Panelim</h2><p class="sub" id="pSub"></p><div id="pBody"></div></div></section>
+
+<section><div class="wrap rv"><h2>Neden Blokça?</h2><p class="sub">Karmaşık kripto dünyasını üç basit fikirle anlatıyoruz.</p>
+<div class="feats">
+<div class="card feat"><div class="ic">📚</div><h3>Sade Türkçe</h3><p>Jargon yok. Her terim kısa ve anlaşılır cümlelerle açıklanır.</p></div>
+<div class="card feat"><div class="ic">🧪</div><h3>Yaparak öğren</h3><p>Zinciri kendin bozarak dene, testle bilgini ölç, skorunu tabloya yaz.</p></div>
+<div class="card feat"><div class="ic">🔐</div><h3>Önce güvenlik</h3><p>Özel anahtarını asla paylaşma. Bu site yatırım tavsiyesi vermez, sadece öğretir.</p></div>
+</div></div></section>
+
+<section id="lab"><div class="wrap rv"><h2>Blockchain'i dene</h2><p class="sub">Bloklardaki veriyi değiştir ve zincirin nasıl bozulduğunu canlı izle.</p>
+<div class="card"><button class="btn" id="addBlk">+ Blok ekle</button><button class="btn ghost" id="resetChain">Sıfırla</button>
+<div class="chain" id="chain"></div><p class="msg" id="chainMsg"></p></div></div></section>
+
+<section id="sozluk"><div class="wrap rv">
+  <h2>Kripto sözlüğü</h2><p class="sub">Terimler Supabase veritabanından canlı gelir.</p>
+  <div class="card mine" id="mine"></div>
+  <input id="search" placeholder="Terim ara... (ör. cüzdan)" aria-label="Terim ara">
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="terms"><p class="msg">Yükleniyor...</p></div>
+</div></section>
+
+<section id="test"><div class="wrap rv">
+  <h2>Mini test</h2><p class="sub">5 soru, sonucun herkese açık skor tablosuna kaydedilir.</p>
+  <div class="two">
+    <div class="card" id="quiz"></div>
+    <div class="card"><strong>🏆 En iyi skorlar</strong><ol id="board" style="margin-top:12px"><li>Yükleniyor...</li></ol></div>
+  </div>
+</div></section>
+
+<section id="soru"><div class="wrap rv">
+  <h2>Bir soru sor</h2><p class="sub">Blokça Asistan sorunu anında yanıtlar. Sorun ayrıca incelenip cevabıyla birlikte yayınlanabilir.</p>
+  <div class="two">
+    <form class="card" id="askForm">
+      <input id="nick" placeholder="Takma adın (2-20 harf)" maxlength="20" required>
+      <textarea id="qtext" rows="4" placeholder="Merak ettiğin kripto sorusu..." maxlength="300" required style="margin-top:10px"></textarea>
+      <button class="btn" style="margin-top:12px" type="submit">Gönder</button>
+      <p class="msg" id="askMsg"></p><div class="ai" id="aiBox" hidden></div>
+    </form>
+    <div class="card"><strong>Yayınlanan sorular</strong><div id="qa"><p class="msg">Yükleniyor...</p></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Blokça · Eğitim amaçlı bir ödev projesidir, yatırım tavsiyesi değildir.</div></footer>
+
+<div class="modal" id="authModal" hidden><div class="card box"><button class="x" id="authX" aria-label="Kapat">✕</button>
+  <h2 id="amTitle">Giriş yap</h2><p class="sub">İlerlemen, favorilerin ve test geçmişin hesabında saklanır.</p>
+  <form id="authForm" style="display:grid;gap:10px"><input id="auName" placeholder="Görünen ad (2-20 karakter)" maxlength="20" minlength="2" hidden>
+    <input id="auEmail" type="email" placeholder="E-posta" required autocomplete="username"><input id="auPass" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" required autocomplete="current-password">
+    <button class="btn" type="submit" id="auSubmit">Giriş yap</button></form>
+  <p class="msg" id="auMsg"></p><p class="msg"><a href="#" id="auSwitch" style="text-decoration:underline">Hesabın yok mu? Kayıt ol</a></p></div></div>
+<script>
+const URL_ = "https://cbjnhtooedszdrnlnazn.supabase.co";
+const KEY = "sb_publishable_gM073jPfGlnlsNwfE6wQQQ_vdN5mxBg";
+const H = {apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function get(path, count) {
+  const r = await fetch(URL_ + "/rest/v1/" + path, {headers: count ? {...H, Prefer: "count=exact", Range: "0-0"} : H});
+  if (!r.ok) throw new Error(await r.text());
+  return count ? +r.headers.get("content-range").split("/")[1] : r.json();
+}
+async function post(table, body) {
+  const r = await fetch(URL_ + "/rest/v1/" + table, {method: "POST", headers: {...H, Prefer: "return=minimal"}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error(await r.text());
+}
+
+// Tema
+const root = document.documentElement;
+root.dataset.theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+$("theme").onclick = () => root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+
+// Sözlük
+let terms = [], cat = "Hepsi";
+function drawTerms() {
+  const q = $("search").value.trim().toLowerCase();
+  const list = terms.filter(t => (cat === "Hepsi" || t.category === cat) && (t.term + t.definition).toLowerCase().includes(q));
+  $("terms").innerHTML = list.length ? list.map(t => `<div class="card term"><span class="tag">${esc(t.category)}</span><h3>${esc(t.term)}</h3><p>${esc(t.definition)}</p><div class="tact"><button class="learn ${learned().includes(t.id) ? "on" : ""}" data-id="${t.id}">${learned().includes(t.id) ? "✓ Öğrendin" : "Öğrendim"}</button><button class="learn fav ${isFav(t.id) ? "on" : ""}" data-id="${t.id}" aria-label="Favori">${isFav(t.id) ? "★" : "☆"}</button></div></div>`).join("") : '<p class="msg">Sonuç bulunamadı.</p>';
+}
+function drawChips() {
+  const cats = ["Hepsi", ...new Set(terms.map(t => t.category))];
+  $("chips").innerHTML = cats.map(c => `<button class="chip ${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("chips").querySelectorAll("button").forEach(b => b.onclick = () => { cat = b.dataset.c; drawChips(); drawTerms(); });
+}
+$("search").oninput = drawTerms;
+
+// Test
+let qs = [], i = 0, score = 0;
+function startQuiz() {
+  qs = [...allQs].sort(() => Math.random() - .5).slice(0, 5); i = 0; score = 0;
+  $("quiz").innerHTML = `<p class="sub">Başlamadan önce bir takma ad yaz.</p><input id="qnick" placeholder="Takma adın" maxlength="20" value="${esc(SESS ? SESS.name : "")}"><button class="btn" style="margin-top:12px" id="go">Başla</button><p class="msg" id="qmsg"></p>`;
+  $("go").onclick = () => { const n = $("qnick").value.trim(); if (n.length < 2) return $("qmsg").textContent = "En az 2 karakter yaz."; window.nick = n; showQ(); };
+}
+function showQ() {
+  const q = qs[i];
+  $("quiz").innerHTML = `<div class="bar"><i style="width:${i / qs.length * 100}%"></i></div><strong>${i + 1}/${qs.length}. ${esc(q.question)}</strong>` +
+    q.options.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join("") + `<p class="msg" id="exp"></p>`;
+  $("quiz").querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+function answer(k) {
+  const q = qs[i], btns = [...$("quiz").querySelectorAll(".opt")];
+  btns.forEach((b, n) => { b.disabled = true; if (n === q.correct_index) b.classList.add("ok"); else if (n === k) b.classList.add("bad"); });
+  if (k === q.correct_index) score++;
+  $("exp").innerHTML = esc(q.explanation || "") + '<br><button class="btn" style="margin-top:12px" id="next">' + (i + 1 < qs.length ? "Sonraki" : "Bitir") + "</button>";
+  $("next").onclick = () => { i++; i < qs.length ? showQ() : finish(); };
+}
+async function finish() {
+  $("quiz").innerHTML = `<h2>${score}/${qs.length}</h2><p class="sub">Sonucun kaydediliyor...</p>`;
+  try {
+    await (SESS ? rest("POST", "quiz_results", {nickname: window.nick, score, total: qs.length, user_id: SESS.id}, "return=minimal") : post("quiz_results", {nickname: window.nick, score, total: qs.length}));
+    $("quiz").innerHTML = `<h2>${score}/${qs.length} 🎉</h2><p class="sub">Skorun tabloya eklendi.</p><button class="btn" id="again">Tekrar çöz</button>`;
+    loadBoard(); loadStats(); recordQuiz(score); if (score >= 4) confetti();
+  } catch (e) { $("quiz").innerHTML = `<h2>${score}/${qs.length}</h2><p class="sub">Skor kaydedilemedi.</p><button class="btn" id="again">Tekrar çöz</button>`; }
+  $("again").onclick = startQuiz;
+}
+async function loadBoard() {
+  const r = await get("quiz_results?select=nickname,score,total&order=score.desc,created_at.desc&limit=5");
+  $("board").innerHTML = r.length ? r.map(x => `<li><b>${esc(x.nickname)}</b> · ${x.score}/${x.total}</li>`).join("") : "<li>Henüz skor yok. İlk sen ol!</li>";
+}
+
+// Soru-cevap
+$("askForm").onsubmit = async e => {
+  e.preventDefault();
+  const nick = $("nick").value.trim(), q = $("qtext").value.trim(), box = $("aiBox");
+  $("askMsg").textContent = "";
+  box.hidden = false;
+  box.innerHTML = '<b>🤖 Blokça Asistan</b><div class="dots"><i></i><i></i><i></i></div>';
+  const saved = post("questions", {nickname: nick, question: q}).then(() => true, () => false);
+  let answer = "";
+  try {
+    const r = await fetch(URL_ + "/functions/v1/ask-ai", {method: "POST", headers: H, body: JSON.stringify({question: q})});
+    if (!r.ok) throw 0;
+    answer = (await r.json()).answer;
+  } catch (err) { answer = "Asistan şu an yanıt veremiyor. Sorun kaydedildi, daha sonra cevaplanacak."; }
+  box.innerHTML = "<b>🤖 Blokça Asistan</b>";
+  const p = document.createElement("p"); box.appendChild(p);
+  let k = 0; const t = setInterval(() => { p.textContent = answer.slice(0, ++k); if (k >= answer.length) clearInterval(t); }, 12);
+  $("askMsg").textContent = (await saved) ? "Sorun ayrıca kaydedildi, incelendikten sonra herkese açık listede yayınlanabilir." : "Soru kaydedilemedi, bilgileri kontrol et.";
+  e.target.reset();
+};
+async function loadQA() {
+  const r = await get("questions?select=nickname,question,answer&order=created_at.desc&limit=10");
+  $("qa").innerHTML = r.length ? r.map(x => `<div class="qa"><b>${esc(x.question)}</b><div class="msg">— ${esc(x.nickname)}</div>${x.answer ? `<div class="a">${esc(x.answer)}</div>` : ""}</div>`).join("") : '<p class="msg">Henüz yayınlanmış soru yok.</p>';
+}
+async function loadStats() {
+  try { count("stPlays", await get("quiz_results?select=id", true)); } catch (e) {}
+}
+
+// --- Animasyonlar ve ekstra özellikler ---
+const words=["blok blok","adım adım","sade sade","oyunla"];let wi=0,ci=0,del=false;
+(function type(){const w=words[wi];$("word").textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;return setTimeout(type,1600)}if(del&&ci===0){del=false;wi=(wi+1)%words.length}ci+=del?-1:1;setTimeout(type,del?45:90)})();
+$("blobs").innerHTML=Array.from({length:14},()=>{const z=20+Math.random()*50;return `<i style="left:${Math.random()*96}%;top:${Math.random()*90}%;width:${z}px;height:${z}px;animation-delay:${-Math.random()*9}s"></i>`}).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>{$("prog").style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+"%"});
+function count(id,n){const el=$(id);let v=0;const t=setInterval(()=>{v+=Math.max(1,Math.ceil(n/20));if(v>=n){v=n;clearInterval(t)}el.textContent=v},40)}
+function confetti(){for(let n=0;n<60;n++){const i=document.createElement("i");i.className="cf";i.style.cssText=`left:${Math.random()*100}vw;background:${["#7C5CFF","#2DE1C2","#ffffff","#ffcf5c"][n%4]};animation-duration:${1.8+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s`;document.body.appendChild(i);setTimeout(()=>i.remove(),4500)}}
+async function ticker(){try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true");if(!r.ok)throw 0;const d=await r.json(),n={bitcoin:"BTC",ethereum:"ETH",solana:"SOL"};
+$("ticker").innerHTML=Object.keys(n).filter(k=>d[k]).map(k=>{const c=d[k].usd_24h_change||0;return `<div class="coin"><b>${n[k]}</b>$${d[k].usd.toLocaleString("en-US")}<span class="${c>=0?"up":"dn"}">${c>=0?"▲":"▼"} ${Math.abs(c).toFixed(1)}%</span></div>`}).join("");
+$("tkNote").textContent="Canlı fiyatlar (CoinGecko) yalnızca bilgi amaçlıdır."}catch(e){}}
+ticker();setInterval(ticker,60000);
+// Mini blockchain laboratuvarı
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(16).padStart(8,"0")+(a>>>0).toString(16).padStart(8,"0")};
+let chain=[];
+const live=i=>hash(i+chain[i].data+chain[i].prev);
+function addBlock(){const i=chain.length;chain.push({data:"Ali → Ayşe: "+(5+i*3)+" coin",prev:i?live(i-1):"0000000000000000"});drawChain()}
+function drawChain(){const el=$("chain");el.innerHTML=chain.map((b,i)=>`<div class="blk" id="b${i}"><b>Blok #${i+1}</b><input data-i="${i}" value="${esc(b.data)}" aria-label="Blok verisi"><small>Önceki hash</small><code>${b.prev}</code><small>Hash</small><code id="h${i}"></code></div>`).join("");
+el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{chain[+inp.dataset.i].data=inp.value;updChain()});updChain();el.scrollLeft=el.scrollWidth}
+function updChain(){let bad=false,first=-1;chain.forEach((b,i)=>{if(i&&b.prev!==live(i-1)&&!bad){bad=true;first=i}$("h"+i).textContent=live(i);$("b"+i).classList.toggle("bad",bad)});
+$("chainMsg").textContent=bad?`⚠️ Blok #${first} değişti, bu yüzden Blok #${first+1} ve sonrası geçersiz. Gerçek ağda herkes bunu fark eder.`:"✅ Zincir sağlam. Son blok hariç bir bloğun verisini değiştirmeyi dene.";if(bad)setFlag("bk_broke")}
+$("addBlk").onclick=addBlock;$("resetChain").onclick=()=>{chain=[];addBlock();addBlock();addBlock()};
+addBlock();addBlock();addBlock();
+
+// --- Kullanıcı hesapları (Supabase Auth) ve kişisel panel ---
+let SESS=null,ME={ut:[],hist:[],prof:{}};
+try{SESS=JSON.parse(localStorage.getItem("bk_sess"))}catch(e){}
+async function authCall(path,body,method,tok){const r=await fetch(URL_+"/auth/v1/"+path,{method:method||"POST",headers:{apikey:KEY,"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error_description||d.msg||d.message||"İşlem başarısız");return d}
+function setSess(d){const m=d.user.user_metadata||{};SESS={t:d.access_token,r:d.refresh_token,id:d.user.id,e:d.user.email,name:(m.name||d.user.email.split("@")[0]).slice(0,20).padEnd(2,"_")};ls("bk_sess",JSON.stringify(SESS))}
+async function refresh(){try{const nm=SESS.name,d=await authCall("token?grant_type=refresh_token",{refresh_token:SESS.r});setSess(d);SESS.name=nm;ls("bk_sess",JSON.stringify(SESS));return true}catch(e){signOut();return false}}
+async function rest(m,p,b,pref){const go=()=>fetch(URL_+"/rest/v1/"+p,{method:m,headers:{apikey:KEY,Authorization:"Bearer "+SESS.t,"Content-Type":"application/json",Prefer:pref||"return=representation"},body:b?JSON.stringify(b):undefined});
+ let r=await go();if(r.status===401&&await refresh())r=await go();if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+async function setUT(id,patch){const cur=ME.ut.find(x=>x.term_id===id)||{term_id:id,learned:false,favorite:false,learned_at:null},row={...cur,...patch,user_id:SESS.id};
+ if("learned" in patch)row.learned_at=patch.learned?new Date().toISOString():null;
+ await rest("POST","user_terms?on_conflict=user_id,term_id",row,"resolution=merge-duplicates,return=minimal");const i=ME.ut.findIndex(x=>x.term_id===id);i<0?ME.ut.push(row):ME.ut[i]=row}
+const isFav=id=>!!(SESS&&ME.ut.some(x=>x.term_id===id&&x.favorite));
+function signOut(){SESS=null;ME={ut:[],hist:[],prof:{}};try{localStorage.removeItem("bk_sess")}catch(e){}uiAuth()}
+function uiAuth(){$("authBtn").textContent=SESS?"👤 "+SESS.name:"Giriş yap";if(terms.length)drawTerms();renderMine();renderPanel()}
+async function loadMe(){try{
+ const [ut,hist,prof]=await Promise.all([rest("GET","user_terms?select=*"),rest("GET","quiz_results?select=score,total,created_at&user_id=eq."+SESS.id+"&order=created_at.desc&limit=30"),rest("GET","profiles?select=*&user_id=eq."+SESS.id)]);
+ ME={ut,hist,prof:prof[0]||{}};
+ if(!prof.length){await rest("POST","profiles?on_conflict=user_id",{user_id:SESS.id,display_name:SESS.name},"resolution=ignore-duplicates,return=minimal");ME.prof={display_name:SESS.name,daily_goal:3}}
+ else{SESS.name=ME.prof.display_name||SESS.name;ls("bk_sess",JSON.stringify(SESS))}
+ const loc=JSON.parse(ls("bk_learned")||"[]").filter(id=>!ME.ut.some(x=>x.term_id===id&&x.learned));
+ for(const id of loc)await setUT(id,{learned:true});ls("bk_learned","[]")
+}catch(e){toastMsg("Hesap verileri yüklenemedi. migration1.sql çalıştırıldı mı?")}uiAuth()}
+function toastMsg(m){const t=document.createElement("div");t.className="msg";t.style.cssText="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:70";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
+let signup=false;
+function setMode(m){signup=m;$("amTitle").textContent=m?"Kayıt ol":"Giriş yap";$("auName").hidden=!m;$("auName").required=m;$("auSubmit").textContent=$("amTitle").textContent;$("auSwitch").textContent=m?"Zaten hesabın var mı? Giriş yap":"Hesabın yok mu? Kayıt ol"}
+function openAuth(msg){$("authModal").hidden=false;$("auMsg").textContent=msg||"";setMode(false)}
+$("auSwitch").onclick=e=>{e.preventDefault();setMode(!signup)};
+$("authX").onclick=()=>$("authModal").hidden=true;
+$("authModal").onclick=e=>{if(e.target.id==="authModal")$("authModal").hidden=true};
+$("authBtn").onclick=()=>SESS?$("panel").scrollIntoView({behavior:"smooth"}):openAuth();
+$("authForm").onsubmit=async e=>{e.preventDefault();$("auMsg").textContent="";const em=$("auEmail").value.trim(),pw=$("auPass").value;
+ try{let d;
+  if(signup){d=await authCall("signup",{email:em,password:pw,data:{name:$("auName").value.trim()}});if(!d.access_token){$("auMsg").textContent="✅ Kayıt alındı. E-postandaki doğrulama bağlantısına tıkla, sonra giriş yap.";return setMode(false)}}
+  else d=await authCall("token?grant_type=password",{email:em,password:pw});
+  setSess(d);$("authModal").hidden=true;e.target.reset();await loadMe()}catch(err){$("auMsg").textContent="⚠️ "+err.message}};
+function renderPanel(){const P=$("panel");P.hidden=!SESS;if(!SESS)return;
+ const L=learned(),n=terms.length,h=ME.hist,avg=h.length?(h.reduce((a,x)=>a+x.score,0)/h.length).toFixed(1):"-",td=new Date().toDateString(),
+ dn=ME.ut.filter(x=>x.learned&&x.learned_at&&new Date(x.learned_at).toDateString()===td).length,goal=ME.prof.daily_goal||3,
+ favs=ME.ut.filter(x=>x.favorite).map(x=>terms.find(t=>t.id===x.term_id)).filter(Boolean),pc=n?Math.round(L.length/n*100):0;
+ $("pSub").textContent="Merhaba "+SESS.name+", ilerlemen hesabına kayıtlı.";
+ $("pBody").innerHTML=`<div class="pgrid">${[["📘","Öğrenilen terim",L.length+"/"+(n||"-")],["📈","İlerleme","%"+pc],["🧪","Çözülen test",h.length],["⭐","Ortalama skor",avg+(h.length?"/5":"")]].map(c=>`<div class="card pst"><span>${c[0]}</span><strong>${c[2]}</strong><small class="msg">${c[1]}</small></div>`).join("")}</div>
+ <div class="g3"><div class="card"><b>🎯 Günlük hedef</b><div class="meter"><i style="width:${Math.min(100,dn/goal*100)}%"></i></div><p class="msg">${dn}/${goal} terim bugün öğrenildi${dn>=goal?" · hedef tamam 🎉":""}</p>
+ <b style="display:block;margin-top:18px">📊 Son testler</b><div class="hbars">${h.slice(0,10).reverse().map(x=>`<i title="${x.score}/${x.total}" style="height:${x.score/x.total*100}%"></i>`).join("")||'<p class="msg">Henüz test çözmedin.</p>'}</div></div>
+ <div class="card">${$("mine").innerHTML}</div></div>
+ <div class="g3"><div class="card"><b>★ Favori terimler</b><div class="chips" style="margin:12px 0 0">${favs.map(t=>`<button class="chip favchip" data-t="${esc(t.term)}">${esc(t.term)}</button>`).join("")||'<p class="msg">Sözlükte ☆ simgesine basarak ekle.</p>'}</div></div>
+ <div class="card"><b>⚙️ Hesap ayarları</b><input id="pfName" value="${esc(SESS.name)}" maxlength="20" style="margin-top:10px"><select id="pfGoal" style="margin-top:8px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)">${[1,3,5,10].map(g=>`<option value="${g}" ${g===goal?"selected":""}>Günlük hedef: ${g} terim</option>`).join("")}</select>
+ <button class="btn" id="pfSave" style="margin-top:10px">Kaydet</button><input id="pfPass" type="password" placeholder="Yeni şifre (en az 6)" style="margin-top:14px"><button class="btn ghost" id="pfPw" style="margin:8px 0 0">Şifreyi değiştir</button>
+ <p class="msg" id="pfMsg"></p><button class="btn ghost" id="pfOut" style="margin:6px 0 0">Çıkış yap</button></div></div>`}
+$("pBody").addEventListener("click",async e=>{const id=e.target.id;
+ if(id==="pfOut")return signOut();
+ if(id==="pfSave"){const nm=$("pfName").value.trim(),g=+$("pfGoal").value;if(nm.length<2)return $("pfMsg").textContent="Ad en az 2 karakter olmalı.";
+  try{await rest("PATCH","profiles?user_id=eq."+SESS.id,{display_name:nm,daily_goal:g},"return=minimal");SESS.name=nm;ME.prof={...ME.prof,display_name:nm,daily_goal:g};ls("bk_sess",JSON.stringify(SESS));uiAuth();$("pfMsg").textContent="✅ Kaydedildi."}catch(err){$("pfMsg").textContent="⚠️ Kaydedilemedi."}}
+ if(id==="pfPw"){const pw=$("pfPass").value;if(pw.length<6)return $("pfMsg").textContent="Şifre en az 6 karakter olmalı.";
+  try{await authCall("user",{password:pw},"PUT",SESS.t);$("pfPass").value="";$("pfMsg").textContent="✅ Şifre değiştirildi."}catch(err){$("pfMsg").textContent="⚠️ "+err.message}}
+ const c=e.target.closest(".favchip");if(c){$("search").value=c.dataset.t;drawTerms();$("sozluk").scrollIntoView({behavior:"smooth"})}});
+if(SESS){uiAuth();loadMe()}
+
+// --- İlerleme ve rozetler (tarayıcıda saklanır) ---
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function learned(){if(SESS)return ME.ut.filter(x=>x.learned).map(x=>x.term_id);try{return JSON.parse(ls("bk_learned")||"[]")}catch(e){return[]}}
+function setFlag(k){if(!ls(k)){ls(k,"1");renderMine()}}
+function recordQuiz(sc){if(SESS){ME.hist.unshift({score:sc,total:5,created_at:new Date().toISOString()});renderPanel()}ls("bk_quizzes",(+ls("bk_quizzes")||0)+1);ls("bk_best",Math.max(sc,+ls("bk_best")||0));renderMine()}
+function renderMine(){const L=learned(),n=terms.length,q=SESS?ME.hist.length:(+ls("bk_quizzes")||0),best=SESS?Math.max(0,...ME.hist.map(h=>h.score)):(+ls("bk_best")||0);
+const B=[["🌱","İlk adım","1 terim öğren",L.length>=1],["📘","Meraklı","5 terim öğren",L.length>=5],["🎓","Uzman","Tüm terimleri öğren",n>0&&L.length>=n],["🚀","Başlangıç","İlk testi çöz",q>=1],["🎯","Keskin nişancı","Testten 5/5 al",best>=5],["🧪","Deneyci","Zinciri bozarak dene",!!ls("bk_broke")]];
+$("mine").innerHTML=`<b>Öğrenme ilerlemen</b><span class="msg"> ${L.length}/${n||"-"} terim · ${B.filter(b=>b[3]).length}/${B.length} rozet</span><div class="meter"><i style="width:${n?L.length/n*100:0}%"></i></div><div class="badges">${B.map(b=>`<span class="bdg ${b[3]?"on":""}" title="${b[2]}">${b[0]} ${b[1]}</span>`).join("")}</div>`}
+$("terms").addEventListener("click",async e=>{
+ const f=e.target.closest(".fav");
+ if(f){if(!SESS)return openAuth("Favorilere eklemek için giriş yap ya da kayıt ol.");const id=+f.dataset.id,cur=ME.ut.find(x=>x.term_id===id);try{await setUT(id,{favorite:!(cur&&cur.favorite)})}catch(err){return}f.classList.toggle("on");f.textContent=f.classList.contains("on")?"★":"☆";renderPanel();return}
+ const b=e.target.closest(".learn");if(!b)return;const id=+b.dataset.id;
+ if(SESS){const cur=ME.ut.find(x=>x.term_id===id);try{await setUT(id,{learned:!(cur&&cur.learned)})}catch(err){return}}
+ else{let L=learned();L=L.includes(id)?L.filter(x=>x!==id):[...L,id];ls("bk_learned",JSON.stringify(L))}
+ b.classList.toggle("on");b.textContent=b.classList.contains("on")?"✓ Öğrendin":"Öğrendim";renderMine();renderPanel()});
+renderMine();
+
+let allQs = [];
+(async () => {
+  try {
+    terms = await get("terms?select=*&order=term.asc"); drawChips(); drawTerms();
+    count("stTerms", terms.length); renderMine();
+  } catch (e) { $("terms").innerHTML = '<p class="msg">Sözlük yüklenemedi. Veritabanı bağlantısını kontrol et.</p>'; }
+  try { allQs = await get("quiz_questions?select=*"); count("stQs", allQs.length); startQuiz(); }
+  catch (e) { $("quiz").innerHTML = '<p class="msg">Test yüklenemedi.</p>'; }
+  try { await loadBoard(); } catch (e) {}
+  try { await loadQA(); } catch (e) {}
+  loadStats();
+})();
+</script>
+</body>
+</html>
